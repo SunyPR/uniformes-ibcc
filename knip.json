@@ -1,0 +1,25 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "api/pedidos.js"
+  ],
+  "project": [
+    "src/**/*.{js,jsx}",
+    "api/**/*.js"
+  ],
+  "ignoreDependencies": [
+    "tailwindcss"
+  ],
+  "ignoreBinaries": [
+    "uvx"
+  ],
+  "rules": {
+    "files": "error",
+    "unlisted": "error",
+    "unresolved": "error",
+    "binaries": "error",
+    "dependencies": "error",
+    "exports": "error",
+    "types": "error"
+  }
+}

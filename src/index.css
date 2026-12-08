@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Work Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-forest: #49582b;
+  --color-forest-dark: #35401f;
+  --color-forest-light: #586a34;
+  --color-cream: #faf7f2;
+  --color-cream-dark: #f0eae1;
+  --color-ink: #24201c;
+  --color-ink-soft: #5c554e;
+  --color-terracotta: #a85a38;
+  --color-sage: #758c48;
+  --color-mint-light: #f2f5eb;
+  --color-mint-border: #cbd9b0;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Textura sutil tipo papel artesanal inspirada en Estudio Verde */
+.texture-paper {
+  background-image: radial-gradient(circle at 1px 1px, rgba(36, 32, 28, 0.035) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Eyebrow tipo editorial para tags y subtítulos */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--color-forest);
+}
+
+/* Transiciones suaves entre pasos, marca de agua y barra flotante */
+@keyframes fade-in-suave {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up-suave {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes watermark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in-suave 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-up {
+  animation: slide-up-suave 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-watermark-in {
+  animation: watermark-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-watermark-in {
+    animation: none;
+  }
+}
+
+/* Prevenir zoom no deseado en iOS Safari */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+@media print {
+  @page {
+    margin: 10mm;
+    size: portrait;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .no-imprimir {
+    display: none !important;
+  }
+
+  .area-impresion {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}

@@ -1,0 +1,17 @@
+# Lo que no se sube a Vercel: pruebas (todo archivo en api/ se publica como función),
+# documentación, herramientas y reportes locales
+api/**/*.test.js
+src/**/*.test.js
+dev/
+docs/
+.tools/
+reports/
+.stryker-tmp/
+.retos/
+.claude/
+.antigravity/
+.cursor/
+.rsc/
+.rsc.json
+01-TOOLS/
+02-DOCS/

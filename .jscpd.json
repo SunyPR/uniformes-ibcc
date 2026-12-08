@@ -1,0 +1,9 @@
+{
+  "path": ["src", "api", "dev/scripts"],
+  "minLines": 8,
+  "minTokens": 70,
+  "threshold": 3,
+  "ignore": ["**/*.test.js", "**/node_modules/**"],
+  "reporters": ["console"],
+  "output": "reports/jscpd"
+}
